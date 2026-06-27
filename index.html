@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up - Squarespace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #F5F1E9;
+            color: #2C2822;
+            font-family: 'Jost', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: #1B1915;
+            line-height: 1.2;
+        }
+        h1 { font-size: 64px; }
+        h2 { font-size: 52px; margin-bottom: 48px; }
+        h3 { font-size: 28px; margin-bottom: 24px; }
+        
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(245, 241, 233, 0.98);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #D8CFBE;
+            padding: 20px 0;
+            z-index: 100;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        .logo {
+            font-size: 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: #1B1915;
+        }
+        nav a {
+            color: #2C2822;
+            text-decoration: none;
+            margin: 0 32px;
+            font-size: 13px;
+            letter-spacing: 0.16em;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #A99A84; }
+        
+        .btn {
+            padding: 12px 28px;
+            border: 1px solid #A99A84;
+            background: transparent;
+            color: #1B1915;
+            border-radius: 0;
+            font-family: 'Jost', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            background: #1B1915;
+            color: #F5F1E9;
+        }
+        .btn-primary {
+            background: #1B1915;
+            color: #F5F1E9;
+            border-color: #1B1915;
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: #1B1915;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        
+        section {
+            padding: 130px 0;
+        }
+        section:nth-child(even) {
+            background: #EBE4D6;
+        }
+        section:nth-child(3n) {
+            background: #1B1915;
+            color: #F5F1E9;
+        }
+        section:nth-child(3n) h1, section:nth-child(3n) h2, section:nth-child(3n) h3 {
+            color: #F5F1E9;
+        }
+        
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #8B7C66;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        section:nth-child(3n) .eyebrow {
+            color: #A99A84;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 160px 0;
+        }
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 32px;
+            line-height: 1.3;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: #6F665A;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .hero-trust {
+            font-size: 12px;
+            color: #6F665A;
+            letter-spacing: 0.05em;
+        }
+        .hero-trust strong { color: #A99A84; }
+        
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: #D8CFBE;
+            margin: 80px 0;
+        }
+        
+        .manifesto {
+            text-align: center;
+            padding: 160px 0;
+        }
+        .manifesto-quote {
+            font-size: 32px;
+            font-family: 'Cormorant Garamond', serif;
+            color: #2C2822;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        section:nth-child(3n) .manifesto-quote {
+            color: #F5F1E9;
+        }
+        
+        /* Problem */
+        .problem-intro {
+            margin-bottom: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid #D8CFBE;
+        }
+        .problem-item {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #D8CFBE;
+        }
+        .problem-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .problem-roman {
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #A99A84;
+            margin-bottom: 8px;
+        }
+        .problem-item h3 {
+            margin-bottom: 12px;
+        }
+        .problem-item p {
+            color: #6F665A;
+        }
+        
+        /* Pain points */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .pain-item {
+            display: flex;
+            gap: 24px;
+        }
+        .pain-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #F5F1E9;
+            font-weight: 600;
+            min-width: 40px;
+        }
+        .pain-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #F5F1E9;
+            margin-bottom: 8px;
+        }
+        .pain-content p {
+            font-size: 14px;
+            color: #E2D9C8;
+        }
+        .pain-item:nth-child(5) {
+            grid-column: 1 / -1;
+        }
+        
+        /* Stat */
+        .stat-center {
+            text-align: center;
+        }
+        .stat-big {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 96px;
+            color: #1B1915;
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+        .stat-desc {
+            font-size: 16px;
+            color: #6F665A;
+            margin-bottom: 12px;
+        }
+        .stat-cite {
+            font-size: 12px;
+            color: #A99A84;
+        }
+        
+        /* Process */
+        .process-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-bottom: 80px;
+            padding-bottom: 80px;
+            border-bottom: 1px solid #D8CFBE;
+        }
+        .process-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .process-header {
+            text-align: right;
+        }
+        .process-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: #A99A84;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .process-label {
+            font-size: 11px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #8B7C66;
+        }
+        .process-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        .process-content p {
+            color: #6F665A;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .process-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .process-list li {
+            font-size: 13px;
+            color: #6F665A;
+            margin-bottom: 6px;
+        }
+        
+        /* Founders */
+        .founder-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: start;
+            margin-bottom: 160px;
+            padding-bottom: 160px;
+            border-bottom: 1px solid #D8CFBE;
+        }
+        .founder-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .founder-row:nth-child(even) {
+            direction: rtl;
+        }
+        .founder-row:nth-child(even) > * {
+            direction: ltr;
+        }
+        .founder-photo {
+            width: 100%;
+            padding-bottom: 133%;
+            position: relative;
+            background: #E2D9C8;
+            border: 1px solid #D8CFBE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 600;
+            color: #A99A84;
+        }
+        .founder-info h3 {
+            margin-bottom: 4px;
+        }
+        .founder-role {
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #8B7C66;
+            margin-bottom: 24px;
+        }
+        .founder-bio {
+            font-size: 15px;
+            color: #6F665A;
+            line-height: 1.8;
+        }
+        
+        /* Comparison */
+        .accordion {
+            margin-top: 48px;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #D8CFBE;
+            padding: 32px 0;
+        }
+        .accordion-item:first-child {
+            border-top: 1px solid #D8CFBE;
+        }
+        .accordion-trigger {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        .accordion-trigger:hover {
+            color: #A99A84;
+        }
+        .accordion-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #1B1915;
+        }
+        .accordion-toggle {
+            color: #A99A84;
+            transition: transform 0.3s;
+        }
+        .accordion-toggle.open {
+            transform: rotate(45deg);
+        }
+        .accordion-content {
+            display: none;
+            padding-top: 24px;
+            font-style: italic;
+            font-size: 15px;
+            color: #6F665A;
+        }
+        .accordion-content.open {
+            display: block;
+        }
+        
+        /* Testimonials */
+        .testimonial-carousel {
+            position: relative;
+        }
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: #2C2822;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .testimonial-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .testimonial-author {
+            font-size: 13px;
+        }
+        .testimonial-author strong {
+            color: #1B1915;
+        }
+        .testimonial-nav {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .testimonial-nav button {
+            background: none;
+            border: none;
+            color: #A99A84;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 0 12px;
+            transition: color 0.3s;
+        }
+        .testimonial-nav button:hover {
+            color: #1B1915;
+        }
+        
+        /* FAQ */
+        .faq-section .accordion {
+            margin-top: 0;
+        }
+        
+        /* CTA */
+        .cta-dark {
+            background: #1B1915;
+            color: #F5F1E9;
+            padding: 160px 0;
+            text-align: center;
+        }
+        .cta-dark h2 {
+            color: #F5F1E9;
+        }
+        .cta-dark .eyebrow {
+            color: #A99A84;
+        }
+        .cta-desc {
+            font-size: 16px;
+            color: #D8CFBE;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: #EBE4D6;
+            padding: 80px 0;
+            border-top: 1px solid #D8CFBE;
+        }
+        footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 80px;
+        }
+        footer h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #1B1915;
+            margin-bottom: 24px;
+        }
+        footer a {
+            color: #6F665A;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #A99A84;
+        }
+        footer .copyright {
+            grid-column: 1 / -1;
+            border-top: 1px solid #D8CFBE;
+            padding-top: 48px;
+            margin-top: 48px;
+            text-align: center;
+            font-size: 11px;
+            color: #8B7C66;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            h2 { font-size: 32px; }
+            .pain-grid, .founder-row {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .process-item {
+                grid-template-columns: 1fr;
+            }
+            footer .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Level Up</div>
+            <nav>
+                <a href="#problem">Problem</a>
+                <a href="#process">Process</a>
+                <a href="#founders">Founders</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn">Start Diagnostic</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">Founder-led intervention</p>
+            <h1>Founder Built.<br>Founder Led.<br>Founder Delivered.</h1>
+            <p class="hero-subtitle">Scale your business without losing control. We diagnose what's breaking and install the systems to fix it.</p>
+            <div class="hero-ctas">
+                <button class="btn btn-primary">Start your Diagnostic</button>
+                <button class="btn">Learn more</button>
+            </div>
+            <p class="hero-trust"><strong>3 Founders</strong> · <strong>5 Business Exits</strong> · <strong>30+ Years</strong></p>
+        </div>
+    </section>
+
+    <section class="manifesto">
+        <div class="container">
+            <div class="divider" style="margin-top: 0; margin-bottom: 80px;"></div>
+            <p class="manifesto-quote">Founders don't need advice. They need intervention.</p>
+            <div class="divider" style="margin-top: 80px; margin-bottom: 0;"></div>
+        </div>
+    </section>
+
+    <section id="problem">
+        <div class="container">
+            <p class="eyebrow">The Problem</p>
+            <h2>When Growth Outpaces Structure</h2>
+            <div class="problem-intro">
+                <p>You've built something real. Revenue is growing. But you're hitting a wall.</p>
+            </div>
+            <div class="problem-item">
+                <p class="problem-roman">I</p>
+                <h3>The Dependency Problem</h3>
+                <p>Your revenue lives in one person's head. Scale stops when you hit the ceiling of what one founder can manage.</p>
+            </div>
+            <div class="problem-item">
+                <p class="problem-roman">II</p>
+                <h3>Unpredictable Revenue</h3>
+                <p>No repeatable sales process. You're winning deals through hustle, not systems. Revenue is lumpy and scary.</p>
+            </div>
+            <div class="problem-item">
+                <p class="problem-roman">III</p>
+                <h3>Hiring Creates Chaos</h3>
+                <p>You bring in a team but can't hand over work. New people slow you down because nothing's documented.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">What We Find</p>
+            <h2>The 5 Structural Pain Points</h2>
+            <div class="pain-grid">
+                <div class="pain-item">
+                    <div class="pain-number">01</div>
+                    <div class="pain-content">
+                        <h4>No sales repeatability</h4>
+                        <p>Deals are won through relationships, not process.</p>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-number">02</div>
+                    <div class="pain-content">
+                        <h4>Weak financial controls</h4>
+                        <p>You don't have real visibility into profitability.</p>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-number">03</div>
+                    <div class="pain-content">
+                        <h4>Operations chaos</h4>
+                        <p>No documented processes. Everything lives in your head.</p>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-number">04</div>
+                    <div class="pain-content">
+                        <h4>Team confusion</h4>
+                        <p>New hires don't know what to do. Goals aren't clear.</p>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-number">05</div>
+                    <div class="pain-content">
+                        <h4>Founder burnout</h4>
+                        <p>You're doing everything. You can't switch off.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stat-center">
+        <div class="container">
+            <p class="eyebrow">The Data</p>
+            <div class="stat-big">49%</div>
+            <p class="stat-desc">of fast-growth companies crash when they scale without proper systems in place</p>
+            <p class="stat-cite">FounderScale Revenue Report, 2023</p>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <p class="eyebrow">How We Step In</p>
+            <h2>Our 3-Phase Process</h2>
+            
+            <div class="process-item">
+                <div class="process-header">
+                    <div class="process-num">01</div>
+                    <div class="process-label">Diagnose</div>
+                </div>
+                <div class="process-body">
+                    <h3 class="process-title">Founder Scale Diagnostic</h3>
+                    <p>We run a forensic audit of your business. We talk to your team, your customers, your advisors. We identify the exact structural gaps holding you back.</p>
+                    <ul class="process-list">
+                        <li>Full business systems review</li>
+                        <li>Revenue & operations audit</li>
+                        <li>Team & capability analysis</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-header">
+                    <div class="process-num">02</div>
+                    <div class="process-label">Install</div>
+                </div>
+                <div class="process-body">
+                    <h3 class="process-title">Founder-Led Build Out</h3>
+                    <p>We design and install the systems. Not advice. Not frameworks. Actual systems built inside your business, with your team trained to run them.</p>
+                    <ul class="process-list">
+                        <li>Sales process design & rollout</li>
+                        <li>Financial control framework</li>
+                        <li>Operations manual & training</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-header">
+                    <div class="process-num">03</div>
+                    <div class="process-label">Stabilise & Scale</div>
+                </div>
+                <div class="process-body">
+                    <h3 class="process-title">Founder Independence Phase</h3>
+                    <p>We hand it back to you. The systems run. Your team owns them. You go from operator to strategist. True founder independence.</p>
+                    <ul class="process-list">
+                        <li>Team capability handoff</li>
+                        <li>Ongoing stability monitoring</li>
+                        <li>Growth coaching & strategy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">Why This Exists</p>
+            <h2>Level Up is the platform. The founders are the value.</h2>
+            <p style="font-size: 16px; color: #6F665A; margin-bottom: 80px;">We're not consultants handing you frameworks. We're operators who've scaled from zero to hundreds of millions. We know what works because we've lived it.</p>
+        </div>
+    </section>
+
+    <section id="founders">
+        <div class="container">
+            <p class="eyebrow">Meet the Founders</p>
+            <h2>The People Behind the Platform</h2>
+            
+            <div class="founder-row">
+                <div class="founder-photo">PV</div>
+                <div class="founder-info">
+                    <h3>Paul Vincent</h3>
+                    <div class="founder-role">Sales Architect</div>
+                    <p class="founder-bio">Built repeatable sales systems that scaled 7 companies to $10M+ ARR. Now coaches founders on predictable growth. He knows how to turn hustle into process.</p>
+                </div>
+            </div>
+            
+            <div class="founder-row">
+                <div class="founder-photo">NS</div>
+                <div class="founder-info">
+                    <h3>Naomi Skye</h3>
+                    <div class="founder-role">Strategic Lead</div>
+                    <p class="founder-bio">Scaled operations at 3 exits. Specialises in building the systems that let founders step back and think strategically. She builds the bridges from founder-led to team-led.</p>
+                </div>
+            </div>
+            
+            <div class="founder-row">
+                <div class="founder-photo">TM</div>
+                <div class="founder-info">
+                    <h3>Tamara Maree</h3>
+                    <div class="founder-role">Head of Brands & Marketing</div>
+                    <p class="founder-bio">Built personal brands and communities. Creates positioning and messaging that attracts your ideal clients. She knows how to tell your story and scale it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">The Difference</p>
+            <h2>Most Consultants vs. Level Up</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Most Consultants: Advice and recommendations</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Level Up: Built systems inside your business</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Most Consultants: Report handed to you</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Level Up: Team trained to run the system</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Most Consultants: 6–12 month engagement</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Level Up: Long-term founder partnership</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Most Consultants: Process-based</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Level Up: Results and revenue-focused</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Most Consultants: One-size-fits-all frameworks</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Level Up: Custom-built for your business</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">What Founders Say</p>
+            <h2>Real Results From Real Founders</h2>
+            <div class="testimonial-carousel" style="margin-top: 80px;">
+                <p class="testimonial-quote">"Within 6 months, we went from £2M to £5M ARR. Paul's sales system was the difference. We went from lucky to repeatable."</p>
+                <div class="testimonial-meta">
+                    <div>
+                        <p class="testimonial-author"><strong>Sarah Chen</strong></p>
+                        <p class="testimonial-author">Co-founder & Principal, Growth Ventures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <p class="eyebrow">Common Questions</p>
+            <h2>FAQ</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">How are you different from other consultants?</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">We don't hand you a report. We install systems inside your business and train your team to own them. You get founder partnership, not consulting advice.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">How long does the process take?</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">The diagnostic is 2 weeks. The install phase is 3–4 months. Then we stabilise and you own the systems. Total timeline: 4–5 months intensive, then ongoing partnership.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Who is this for?</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Founders running £500K–£10M revenue. You've hit the ceiling of founder-led hustle. You're ready to scale with systems.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">Do you work outside Australia?</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Yes. We work with founders globally. Most engagement is remote with one initial in-person diagnostic week.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-trigger" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.accordion-toggle').classList.toggle('open');">
+                        <div class="accordion-title">What's the investment?</div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">Diagnostic: £2,500. Install phase: £15K–£75K depending on scope. We're transparent about pricing before you commit.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-dark" id="contact">
+        <div class="container">
+            <p class="eyebrow">Next Steps</p>
+            <h2>Let's diagnose what's breaking.</h2>
+            <p class="cta-desc">Suitable for founders running £500K–£10M revenue businesses ready to scale with systems.</p>
+            <button class="btn btn-primary">Book your diagnostic</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Services</h4>
+                <a href="#">Founder Scale Diagnostic</a>
+                <a href="#">Founder-Led Build Out</a>
+                <a href="#">Founder Coaching</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Level Up</a>
+                <a href="#">Our Approach</a>
+                <a href="#">Resources</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <a href="tel:+61250239888">+61 2 5023 9888</a>
+                <a href="mailto:hello@levelup.com.au">hello@levelup.com.au</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Acknowledgements</a>
+            </div>
+            <div class="copyright">
+                © 2026 Level Up. All rights reserved. We acknowledge the Gadigal people as the Traditional Custodians of the land on which we work.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
